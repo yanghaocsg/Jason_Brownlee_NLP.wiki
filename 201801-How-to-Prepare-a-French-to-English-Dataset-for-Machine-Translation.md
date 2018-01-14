@@ -17,24 +17,6 @@ After completing this tutorial, you will know:
 
 Let’s get started.
 
-#How to Prepare a French-to-English Dataset for Machine Translation
-by Jason Brownlee on January 8, 2018 in Natural Language Processing
-Machine translation is the challenging task of converting text from a source language into coherent and matching text in a target language.
-
-Neural machine translation systems such as encoder-decoder recurrent neural networks are achieving state-of-the-art results for machine translation with a single end-to-end system trained directly on source and target language.
-
-Standard datasets are required to develop, explore, and familiarize yourself with how to develop neural machine translation systems.
-
-In this tutorial, you will discover the Europarl standard machine translation dataset and how to prepare the data for modeling.
-
-After completing this tutorial, you will know:
-
-The Europarl dataset comprised of the proceedings from the European Parliament in a host of 11 languages.
-How to load and clean the parallel French and English transcripts ready for modeling in a neural machine translation system.
-
-How to reduce the vocabulary size of both French and English data in order to reduce the complexity of the translation task.
-Let’s get started.
-
 ## Tutorial Overview
 This tutorial is divided into 5 parts; they are:
 - Europarl Machine Translation Dataset
@@ -72,9 +54,12 @@ We will focus on the parallel French-English dataset.
 This is a prepared corpus of aligned French and English sentences recorded between 1996 and 2011.
 
 The dataset has the following statistics:
+
+~~~
 - Sentences: 2,007,723
 - French words: 51,388,643
 - English words: 50,196,035
+~~~
 
  You can download the dataset from here:
 - Parallel corpus French-English (194 Megabytes)
@@ -84,14 +69,13 @@ The dataset has the following statistics:
 - French: europarl-v7.fr-en.fr (331M)
 
 ~~~
+#english
 Resumption of the session
 I declare resumed the session of the European Parliament adjourned on Friday 17 December 1999, and I would like once again to wish you a happy new year in the hope that you enjoyed a pleasant festive period.
 Although, as you will have seen, the dreaded 'millennium bug' failed to materialise, still the people in a number of countries suffered a series of natural disasters that truly were dreadful.
 You have requested a debate on this subject in the course of the next few days, during this part-session.
 In the meantime, I should like to observe a minute' s silence, as a number of Members have requested, on behalf of all the victims concerned, particularly those of the terrible storms, in the various countries of the European Union.
-~~~
-
-~~~
+# french 
 Reprise de la session
 Je déclare reprise la session du Parlement européen qui avait été interrompue le vendredi 17 décembre dernier et je vous renouvelle tous mes vux en espérant que vous avez passé de bonnes vacances.
 Comme vous avez pu le constater, le grand "bogue de l'an 2000" ne s'est pas produit. En revanche, les citoyens d'un certain nombre de nos pays ont été victimes de catastrophes naturelles qui ont vraiment été terribles.
@@ -138,6 +122,7 @@ doc = load_doc(filename)
 sentences = to_sentences(doc)
 minlen, maxlen = sentence_lengths(sentences)
 print('French data: sentences=%d, min=%d, max=%d' % (len(sentences), minlen, maxlen))
+~~~
 
 ~~~
 English data: sentences=2007723, min=0, max=668
@@ -309,15 +294,18 @@ save_clean_sentences(lines, filename)
 # spot check
 for i in range(10):
 	print(lines[i])
+
 ~~~
 
 ~~~
+
 English Vocabulary: 105357
 New English Vocabulary: 41746
 Saved: english_vocab.pkl
 French Vocabulary: 141642
 New French Vocabulary: 58800
 Saved: french_vocab.pkl
+
 ~~~
 
 
