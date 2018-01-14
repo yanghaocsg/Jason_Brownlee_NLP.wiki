@@ -282,7 +282,7 @@ BLEU-3: 0.459090
 BLEU-4: 0.517571
 ~~~
 
-##Extensions
+## Extensions
 This section lists some ideas for extending the tutorial that you may wish to explore.
 - Data Cleaning. Different data cleaning operations could be performed on the data, such as not removing punctuation or normalizing case, or perhaps removing duplicate English phrases.
 - Vocabulary. The vocabulary could be refined, perhaps removing words used less than 5 or 10 times in the dataset and replaced with “unk“.
