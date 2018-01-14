@@ -1,0 +1,1 @@
+[neural-monkey](http://neural-monkey.readthedocs.io/en/latest/install.html)
